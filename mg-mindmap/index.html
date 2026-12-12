@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Myasthenia Gravis — Mind Map</title>
+<style>
+  :root{
+    --ink:#0B1B33; --muted:#334155; --bg:#F4F6FA; --line:#CBD5E1;
+    --red:#B91C1C; --blue:#1D4ED8; --green:#3F6212; --navy:#0B2545;
+    --teal:#0F766E; --amber:#B45309; --indigo:#4338CA; --purple:#7E22CE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:Inter,"DejaVu Sans",sans-serif;color:var(--ink)}
+  #map{position:relative;width:2400px;height:2050px;overflow:hidden;
+       background:radial-gradient(circle at 50% 30%,#FFFFFF 0,#F4F6FA 55%,#E8EDF5 100%)}
+  svg#links{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .n{position:absolute;z-index:1}
+
+  /* header */
+  .hdr{left:60px;top:40px;right:60px;display:flex;justify-content:space-between;align-items:flex-end;
+       border-bottom:3px solid var(--navy);padding-bottom:18px}
+  .hdr .k{font-size:20px;letter-spacing:.18em;font-weight:700;color:var(--navy)}
+  .hdr .who{font-size:21px;color:var(--muted);text-align:right;line-height:1.5}
+  .hdr .who b{color:var(--ink)}
+
+  /* center */
+  .center{left:870px;top:170px;width:660px;background:var(--navy);color:#fff;border-radius:36px;
+          padding:30px 36px 26px;text-align:center;box-shadow:0 18px 40px rgba(11,37,69,.28)}
+  .center .eyebrow{font-size:18px;letter-spacing:.2em;font-weight:700;color:#93C5FD}
+  .center h1{font-size:76px;line-height:1;font-weight:800;margin:10px 0 4px;letter-spacing:-.02em}
+  .center .sub{font-size:22px;color:#E2E8F0;margin-bottom:16px}
+  .center .ill{background:#fff;border-radius:18px;padding:8px}
+  .center .ill img{width:100%;display:block}
+  .center .cap{font-size:17px;color:#CBD5E1;margin-top:10px}
+
+  /* branch title pill */
+  .pill{color:#fff;font-weight:800;font-size:27px;border-radius:999px;padding:14px 28px;
+        display:inline-flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .pill .num{background:#fff;border-radius:999px;width:38px;height:38px;display:inline-grid;place-items:center;font-size:19px}
+
+  /* leaf card */
+  .card{background:#fff;border-radius:20px;border:2.5px solid;padding:20px 24px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .card h3{font-size:23px;font-weight:800;margin-bottom:6px}
+  .card p,.card li{font-size:20px;line-height:1.42;color:var(--ink)}
+  .card ul{padding-left:22px}
+  .card li{margin:3px 0}
+  .card b{font-weight:700}
+  .alert{background:#FEE2E2;border:2.5px solid var(--red);color:#7F1D1D;font-weight:700;border-radius:16px;padding:14px 20px;font-size:20px;line-height:1.35}
+
+  /* drug cards */
+  .drug{width:530px;display:flex;flex-direction:column;background:#fff;border-radius:24px;border:3px solid;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.10)}
+  .drug .top{color:#fff;padding:16px 22px 14px}
+  .drug .role{font-size:16px;letter-spacing:.14em;font-weight:800;opacity:.95}
+  .drug .brand{font-size:38px;font-weight:800;line-height:1.1;margin-top:4px}
+  .drug .gen{font-size:21px;font-weight:500;opacity:.95}
+  .drug .pic{background:#fff;height:150px;display:grid;place-items:center;border-bottom:2px solid #E2E8F0}
+  .drug .pic img{max-height:136px;max-width:92%}
+  .drug .body{padding:16px 22px 20px}
+  .drug .pack{display:inline-block;font-weight:700;font-size:18px;border-radius:10px;padding:6px 12px;margin-bottom:12px}
+  .drug .dose{font-size:17px;font-weight:800;letter-spacing:.1em}
+  .drug .dose big{display:block;font-size:36px;letter-spacing:0;color:var(--ink);margin:2px 0 10px}
+  .drug .dose big small{font-size:21px;font-weight:600;color:var(--muted)}
+  .drug dl{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:18.5px;line-height:1.38}
+  .drug dt{font-weight:800;font-size:15px;letter-spacing:.08em;padding-top:3px}
+  .drug dd{color:var(--ink)}
+
+  .foot{left:60px;right:60px;bottom:30px;font-size:17px;color:var(--muted);line-height:1.55;
+        border-top:2px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:40px}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="map">
+  <svg id="links"></svg>
+
+  <div class="n hdr">
+    <div>
+      <div class="k">NEUROLOGY / PHARMACOLOGY · CLASSROOM MIND MAP</div>
+    </div>
+    <div class="who">
+      Prepared by <b>Ola Tarek Malash</b> · ID 22098<br>
+      Supervised by <b>Dr. Kareem Omar Rashwan</b> · Egypt listings checked 12 Dec 2026
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="n center" id="c">
+    <div class="eyebrow">THE NEUROMUSCULAR JUNCTION</div>
+    <h1>Myasthenia Gravis</h1>
+    <div class="sub">Autoimmune disorder of nerve-to-muscle signaling</div>
+    <div class="ill"><img src="img/nmj.png" alt="AChR antibodies at the neuromuscular junction"></div>
+    <div class="cap">AChR-antibody form of MG</div>
+  </div>
+
+  <!-- 01 RECOGNIZE -->
+  <div class="n" id="b1" style="left:60px;top:190px"><span class="pill" style="background:var(--red)"><span class="num" style="color:var(--red)">01</span>Recognize &amp; Confirm</span></div>
+  <div class="n card" id="b1a" style="left:110px;top:285px;width:600px;border-color:var(--red)">
+    <h3 style="color:var(--red)">Clinical picture</h3>
+    <ul>
+      <li>Autoantibodies disrupt nerve-to-muscle signaling</li>
+      <li>Weakness <b>worsens with use</b>, <b>improves with rest</b></li>
+      <li>Drooping eyelids · double vision · difficulty chewing or swallowing</li>
+    </ul>
+  </div>
+  <div class="n card" id="b1b" style="left:110px;top:500px;width:600px;border-color:var(--red)">
+    <h3 style="color:var(--red)">Confirm the diagnosis</h3>
+    <ul>
+      <li><b>AChR / MuSK</b> antibody tests</li>
+      <li>Electrodiagnostic tests when needed</li>
+      <li>Chest imaging to check for <b>thymoma</b></li>
+    </ul>
+  </div>
+  <div class="n alert" id="b1c" style="left:110px;top:705px;width:600px">
+    ⚠ EMERGENCY: breathing difficulty or severe / worsening swallowing difficulty
+  </div>
+
+  <!-- 04 HOSPITAL -->
+  <div class="n" id="b4" style="right:60px;top:190px"><span class="pill" style="background:var(--blue)"><span class="num" style="color:var(--blue)">04</span>Hospital &amp; Specialist</span></div>
+  <div class="n card" id="b4a" style="left:1690px;top:285px;width:600px;border-color:var(--blue)">
+    <h3 style="color:var(--blue)">Rapid rescue</h3>
+    <p><b>IVIG</b> modulates immune activity; <b>Plasma exchange (PLEX)</b> removes circulating antibodies. For severe worsening or crisis — not routine maintenance.</p>
+  </div>
+  <div class="n card" id="b4b" style="left:1690px;top:490px;width:600px;border-color:var(--blue)">
+    <h3 style="color:var(--blue)">Thymectomy</h3>
+    <p>Surgery if <b>thymoma</b> is present; consider early surgery in selected generalized AChR-positive MG without thymoma.</p>
+  </div>
+  <div class="n card" id="b4c" style="left:1690px;top:665px;width:600px;border-color:var(--blue)">
+    <h3 style="color:var(--blue)">Specialist add-ons</h3>
+    <p><b>Rituximab</b> — especially MuSK-positive MG. <b>FcRn blockers</b> or <b>C5 inhibitors</b> in selected generalized MG, by antibody type &amp; access.</p>
+  </div>
+
+  <!-- 05 SUPPORT (under center) -->
+  <div class="n" id="b5" style="left:1015px;top:805px"><span class="pill" style="background:var(--green)"><span class="num" style="color:var(--green)">05</span>Support alongside treatment</span></div>
+  <div class="n card" id="b5a" style="left:760px;top:900px;width:290px;border-color:var(--green);padding:16px 18px">
+    <h3 style="color:var(--green);font-size:20px">Protect bones</h3>
+    <p style="font-size:17.5px">Calcium &amp; vitamin D; assess fracture risk; bisphosphonate when indicated.</p>
+  </div>
+  <div class="n card" id="b5b" style="left:1060px;top:900px;width:290px;border-color:var(--green);padding:16px 18px">
+    <h3 style="color:var(--green);font-size:20px">Stomach (selective)</h3>
+    <p style="font-size:17.5px">PPI only with GI indication or high ulcer risk — not for steroids alone.</p>
+  </div>
+  <div class="n card" id="b5c" style="left:1360px;top:900px;width:290px;border-color:var(--green);padding:16px 18px">
+    <h3 style="color:var(--green);font-size:20px">Side effects</h3>
+    <p style="font-size:17.5px">Monitor glucose &amp; BP; propantheline for pyridostigmine cramps/diarrhea.</p>
+  </div>
+
+  <!-- 02 ORAL MEDICINES -->
+  <div class="n" id="b2" style="left:60px;top:1100px"><span class="pill" style="background:var(--navy)"><span class="num" style="color:var(--navy)">02</span>Oral medicines on the Egyptian market</span></div>
+  <div class="n" style="left:740px;top:1118px;font-size:19px;color:var(--muted)">Four examples, not a complete formulary · local stock can change · doses are adult starting examples</div>
+
+  <div class="n drug" id="d1" style="left:60px;top:1220px;border-color:var(--teal)">
+    <div class="top" style="background:var(--teal)"><div class="role">01 · SYMPTOM RELIEF</div><div class="brand">Pystinon</div><div class="gen">Pyridostigmine bromide</div></div>
+    <div class="pic"><img src="img/pystinon.png" alt="Pystinon box"></div>
+    <div class="body">
+      <span class="pack" style="background:#CCFBF1;color:#134E4A">60 mg · 20 coated tablets</span>
+      <div class="dose" style="color:var(--teal)">STARTING DOSE<big>30 mg <small>3–4 times daily</small></big></div>
+      <dl style="--c:var(--teal)">
+        <dt style="color:var(--teal)">HOW</dt><dd>Inhibits acetylcholinesterase → ACh stays active longer at the NMJ</dd>
+        <dt style="color:var(--teal)">ONSET</dt><dd>Fast; lasts hours</dd>
+        <dt style="color:var(--teal)">WATCH</dt><dd>Abdominal cramps, diarrhea</dd>
+        <dt style="color:var(--teal)">KEY POINT</dt><dd>Temporary symptom relief; does <b>not</b> suppress the autoimmune process</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="n drug" id="d2" style="left:640px;top:1220px;border-color:var(--amber)">
+    <div class="top" style="background:var(--amber)"><div class="role">02 · IMMUNE CONTROL</div><div class="brand">Disprelone-OD</div><div class="gen">Prednisolone</div></div>
+    <div class="pic"><img src="img/disprelone.png" alt="Disprelone-OD box"></div>
+    <div class="body">
+      <span class="pack" style="background:#FEF3C7;color:#78350F">5 mg · 30 orodispersible tablets</span>
+      <div class="dose" style="color:var(--amber)">STARTING DOSE<big>5–10 mg <small>once daily</small></big></div>
+      <dl>
+        <dt style="color:var(--amber)">HOW</dt><dd>Corticosteroid that reduces the immune activity driving weakness</dd>
+        <dt style="color:var(--amber)">ONSET</dt><dd>Weeks to months</dd>
+        <dt style="color:var(--amber)">WATCH</dt><dd>Blood glucose, blood pressure, bone health</dd>
+        <dt style="color:var(--amber)">KEY POINT</dt><dd>Disease control, not instant relief; weakness can worsen briefly at start</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="n drug" id="d3" style="left:1220px;top:1220px;border-color:var(--indigo)">
+    <div class="top" style="background:var(--indigo)"><div class="role">03 · STEROID-SPARING</div><div class="brand">Azathioprine EVA</div><div class="gen">Azathioprine</div></div>
+    <div class="pic"><img src="img/azathioprine.png" alt="Azathioprine EVA box"></div>
+    <div class="body">
+      <span class="pack" style="background:#E0E7FF;color:#312E81">50 mg · 30 film-coated tablets</span>
+      <div class="dose" style="color:var(--indigo)">STARTING DOSE<big>~1 mg/kg <small>once daily</small></big></div>
+      <dl>
+        <dt style="color:var(--indigo)">HOW</dt><dd>Disrupts purine metabolism; limits immune-cell proliferation</dd>
+        <dt style="color:var(--indigo)">ONSET</dt><dd>Months or longer</dd>
+        <dt style="color:var(--indigo)">WATCH</dt><dd>TPMT before use; blood count &amp; liver</dd>
+        <dt style="color:var(--indigo)">KEY POINT</dt><dd>Slow onset; reduces long-term steroid need</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="n drug" id="d4" style="left:1800px;top:1220px;border-color:var(--purple);width:540px">
+    <div class="top" style="background:var(--purple)"><div class="role">04 · STEROID-SPARING ALTERNATIVE</div><div class="brand">CellCept</div><div class="gen">Mycophenolate mofetil</div></div>
+    <div class="pic"><img src="img/cellcept.png" alt="CellCept box"></div>
+    <div class="body">
+      <span class="pack" style="background:#F3E8FF;color:#581C87">500 mg · 50 film-coated tablets</span>
+      <div class="dose" style="color:var(--purple)">STARTING DOSE<big>500 mg <small>twice daily</small></big></div>
+      <dl>
+        <dt style="color:var(--purple)">HOW</dt><dd>Inhibits IMPDH → less guanine synthesis &amp; lymphocyte proliferation</dd>
+        <dt style="color:var(--purple)">ONSET</dt><dd>Months or longer</dd>
+        <dt style="color:var(--purple)">WATCH</dt><dd>Pregnancy risk; blood count, kidney &amp; liver</dd>
+        <dt style="color:var(--purple)">KEY POINT</dt><dd>Alternative to azathioprine; avoid if pregnancy is possible</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="n foot">
+    <div><b>Egypt market note:</b> EDA removed Imuran from the Egyptian market and lists Azathioprine EVA as an equivalent product [3]. Retail listings do not establish Egyptian approval for MG; the U.S. CellCept label [4] lists transplant use, not MG.<br>
+    <b>Sources:</b> [1] ABN 2025 · [2] NIH/NINDS · [3] Egyptian Drug Authority · [4] FDA label · [5] Pyridostigmine SmPC · [6] MGTX · [7] ACR bone guidance · [8] PPI guidance</div>
+    <div style="white-space:nowrap;text-align:right"><b>Classroom use only.</b><br>Dose examples are not prescribing instructions.</div>
+  </div>
+</div>
+
+<script>
+// draw curved connectors between nodes
+const map=document.getElementById('map'), svg=document.getElementById('links');
+const R=id=>{const r=document.getElementById(id).getBoundingClientRect(),m=map.getBoundingClientRect();
+  return {l:r.left-m.left,t:r.top-m.top,r:r.right-m.left,b:r.bottom-m.top,cx:(r.left+r.right)/2-m.left,cy:(r.top+r.bottom)/2-m.top}};
+function path(x1,y1,x2,y2,color,w,vert){
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const d=vert?`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`
+              :`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',color);
+  p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');svg.appendChild(p);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',x2);c.setAttribute('cy',y2);c.setAttribute('r',w*1.4);c.setAttribute('fill',color);svg.appendChild(c);
+}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const c=R('c');
+// center -> branches
+let b=R('b1'); path(c.l,c.t+90,b.r,b.cy,css('--red'),7);
+b=R('b4'); path(c.r,c.t+90,b.l,b.cy,css('--blue'),7);
+b=R('b5'); path(c.cx,c.b,b.cx,b.t,css('--green'),7,true);
+b=R('b2'); path(c.l+60,c.b,b.cx,b.t,css('--navy'),7,true);
+// equalize drug card heights
+const ds=[...document.querySelectorAll('.drug')];const mh=Math.max(...ds.map(d=>d.offsetHeight));ds.forEach(d=>d.style.height=mh+'px');
+function elbow(d,color,w){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');
+  p.setAttribute('stroke',color);p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);}
+function dot(x,y,color,r){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('fill',color);svg.appendChild(c);}
+const r=18;
+// side spines
+{const p=R('b1'),col=css('--red'),sx=80;for(const id of ['b1a','b1b','b1c']){const k=R(id);elbow(`M${sx},${p.b-4} V${k.cy-r} Q${sx},${k.cy} ${sx+r},${k.cy} H${k.l}`,col,5);dot(k.l,k.cy,col,7);}}
+{const p=R('b4'),col=css('--blue'),sx=2320;for(const id of ['b4a','b4b','b4c']){const k=R(id);elbow(`M${sx},${p.b-4} V${k.cy-r} Q${sx},${k.cy} ${sx-r},${k.cy} H${k.r}`,col,5);dot(k.r,k.cy,col,7);}}
+for(const id of ['b5a','b5b','b5c']){const p=R('b5'),k=R(id);path(p.cx,p.b,k.cx,k.t,css('--green'),4,true);}
+// medicines bus
+{const p=R('b2'),navy=css('--navy'),ks=['d1','d2','d3','d4'].map(R),busY=p.b+40;
+ const dc=['--teal','--amber','--indigo','--purple'];
+ elbow(`M${ks[0].cx},${busY} H${ks[3].cx}`,navy,6);
+ elbow(`M${p.cx},${p.b} V${busY}`,navy,6);
+ ks.forEach((k,i)=>{elbow(`M${k.cx},${busY} V${k.t}`,css(dc[i]),6);dot(k.cx,k.t,css(dc[i]),9);dot(k.cx,busY,navy,7);});}
+</script>
+</body>
+</html>
